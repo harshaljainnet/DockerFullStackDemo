@@ -1,0 +1,157 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Employee Management System</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            color: #1f2937;
+            margin-bottom: 5px;
+        }
+
+        p {
+            color: #6b7280;
+            margin-bottom: 25px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-bottom: 25px;
+        }
+
+            button:hover {
+                background: #1d4ed8;
+            }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        thead {
+            background: #2563eb;
+            color: white;
+        }
+
+        th {
+            padding: 16px;
+            text-align: left;
+            font-size: 15px;
+        }
+
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #e5e7eb;
+            color: #374151;
+        }
+
+        tbody tr:hover {
+            background: #f9fafb;
+        }
+
+        .loading {
+            margin-top: 15px;
+            color: #2563eb;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Employee Management System</h1>
+
+        <p>
+            Load employee data from ASP.NET Core Backend API and SQL Server Database
+        </p>
+
+        <button onclick="loadEmployees()">
+            Load Employees
+        </button>
+
+        <div id="loadingText" class="loading"></div>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Employee Name</th>
+                    <th>Department</th>
+                </tr>
+            </thead>
+
+            <tbody id="employeeBody">
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <script>
+
+        async function loadEmployees() {
+
+            document.getElementById('loadingText').innerHTML =
+                'Loading employees...';
+
+            const response =
+                await fetch('http://localhost:5600/api/employees');
+
+            const employees = await response.json();
+
+            let output = '';
+
+            employees.forEach(emp => {
+
+                output += `
+
+                    <tr>
+                        <td>${emp.id}</td>
+                        <td>${emp.name}</td>
+                        <td>${emp.department}</td>
+                    </tr>
+
+                    `;
+            });
+
+            document.getElementById('employeeBody').innerHTML = output;
+
+            document.getElementById('loadingText').innerHTML = '';
+        }
+
+    </script>
+
+</body>
+
+</html>
