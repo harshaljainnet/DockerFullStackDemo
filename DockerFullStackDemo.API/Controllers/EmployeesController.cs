@@ -18,6 +18,9 @@ namespace DockerFullStackDemo.API.Controllers
         [HttpGet]
         public List<Employee> GetEmployees()
         {
+            // intentionally fail this code so we can understand how to debug using docker logs
+            // var number = Convert.ToInt32("This is NOT a number");
+
             List<Employee> employees = new List<Employee>();
 
             string connectionString =
